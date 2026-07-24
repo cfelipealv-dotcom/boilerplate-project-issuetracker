@@ -85,8 +85,9 @@
           $.ajax({
             type: "PUT",
             url: url,
-            data: {_id: $(this).attr('id'), open: false},
-            success: function(data) { alert(data); window.location.reload(true); }
+            contentType: 'application/json',
+            data: JSON.stringify({_id: $(this).attr('id'), open: false}),
+            success: function(data) { alert(JSON.stringify(data)); window.location.reload(true); }
           });
           e.preventDefault();
         });
@@ -95,8 +96,9 @@
           $.ajax({
             type: "DELETE",
             url: url,
-            data: {_id: $(this).attr('id')},
-            success: function(data) { alert(data); window.location.reload(true); }
+            contentType: 'application/json',
+            data: JSON.stringify({_id: $(this).attr('id')}),
+            success: function(data) { alert(JSON.stringify(data)); window.location.reload(true); }
           });
           e.preventDefault();
         });
